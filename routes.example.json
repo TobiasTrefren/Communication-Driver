@@ -1,0 +1,56 @@
+{
+  "routes": {
+    "products": {
+      "type": "table",
+      "table": "products",
+      "select": "id,name,category,price",
+      "filters": { "category": "eq.{category?}" },
+      "order": "name.asc"
+    },
+    "product": {
+      "type": "table",
+      "table": "products",
+      "filters": { "id": "eq.{id}" },
+      "single": true
+    },
+    "commands": {
+      "type": "table",
+      "table": "commands",
+      "filters": { "device_id": "eq.{deviceId}" },
+      "order": "id.asc"
+    },
+    "document": {
+      "type": "table",
+      "table": "documents",
+      "filters": { "slug": "eq.{slug}" },
+      "single": true,
+      "pick": "content"
+    },
+    "appConfig": {
+      "type": "json",
+      "bucket": "config",
+      "path": "app/config.json",
+      "public": true
+    },
+    "userSettings": {
+      "type": "userJson",
+      "bucket": "user-data",
+      "path": "{userId}/settings.json"
+    },
+    "userSave": {
+      "type": "userJson",
+      "bucket": "user-data",
+      "path": "{userId}/saves/{slot}.json"
+    },
+    "userSaves": {
+      "type": "userJson",
+      "bucket": "user-data",
+      "path": "{userId}/saves"
+    },
+    "addNumbers": {
+      "type": "rpc",
+      "function": "add_numbers",
+      "args": { "a": "{a}", "b": "{b}", "tags": "{tags?}" }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "communication-driver",
+  "version": "1.0.0",
+  "description": "Route-based Supabase communication layer for Electron, React, Node and plain JavaScript (with a matching C++ client).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./react": {
+      "import": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+      "require": { "types": "./dist/react.d.cts", "default": "./dist/react.cjs" }
+    },
+    "./electron/main": {
+      "import": { "types": "./dist/electron-main.d.ts", "default": "./dist/electron-main.js" },
+      "require": { "types": "./dist/electron-main.d.cts", "default": "./dist/electron-main.cjs" }
+    },
+    "./electron/preload": {
+      "import": { "types": "./dist/electron-preload.d.ts", "default": "./dist/electron-preload.js" },
+      "require": { "types": "./dist/electron-preload.d.cts", "default": "./dist/electron-preload.cjs" }
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "react": ["./dist/react.d.ts"],
+      "electron/main": ["./dist/electron-main.d.ts"],
+      "electron/preload": ["./dist/electron-preload.d.ts"]
+    }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test \"test/*.test.mjs\""
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "react": "^18.3.0",
+    "react-test-renderer": "^18.3.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

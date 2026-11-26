@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'" />
+    <title>CommunicationDriver - Electron example</title>
+  </head>
+  <body>
+    <h2>Products</h2>
+    <pre id="products">loading...</pre>
+
+    <h2>Commands (live)</h2>
+    <pre id="commands">waiting...</pre>
+
+    <h2>My settings</h2>
+    <form id="login">
+      <input name="email" type="email" placeholder="email" required />
+      <input name="password" type="password" placeholder="password" required />
+      <button>Sign in</button>
+    </form>
+    <pre id="settings"></pre>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

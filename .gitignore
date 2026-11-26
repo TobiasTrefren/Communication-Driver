@@ -1,0 +1,5 @@
+node_modules/
+cpp/build/
+*.tgz
+.env
+.env.*
